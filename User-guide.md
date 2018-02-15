@@ -88,7 +88,7 @@ You can add multiple figures for an ERC.
       *Peephole*: The original map is shown completely while the changed map is only partly visible in a rectangular window laid on top of the original map. You move the window over the map using your mouse. The border colour of the map indicates how much difference is between the original and changed map in the movable window. The moving window is resizable  
 
 
-You can switch between different figures clicking on the corresponding figure tab (underneath the main tab bar containing the `MANIPULATE` button)
+You can switch between different figures clicking on the corresponding figure tab (underneath the main tab bar containing the `MANIPULATE` button).  
 If you want to download the manipulated figure click `DOWNLOAD`. A download of the time series or map images and a text file containing info about the parameters used will be provided. 
 
 Fig 5: Manipulate tab providing the comparison user interface

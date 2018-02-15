@@ -56,7 +56,7 @@ In order to install the R package, click on the “Install & Reload” (Fig. 4) 
 
 
 ## Reader Guideline:
-<a href="reader"></a>
+<a name="reader"></a>
 
 Interact with visualisations:
 On the o2r platform: Go to the paper page of the paper you would like to examine

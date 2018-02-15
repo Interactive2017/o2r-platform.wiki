@@ -16,7 +16,7 @@
 
 #### 2. Create an R package in RStudio
 
-*Note: The RStudio Server instance is running on `localhost/rstudio`*
+*Note: The RStudio Server instance is running on `localhost/rstudio`.*
 
 1. In the RStudio Server Interface create a new  blank package with package name **ErcId**  
 Fig. 3A. (Fig. 3B)  
@@ -44,23 +44,30 @@ Fig. 4: OpenCPU RStudio environment
 #### 3. Edit the UI bindings (connect ERC with R package)
 
 
-5. In the *UI Bindings tab* you can add a figure that shall allow interaction: 
-Before you can add the metadata for the figure you need to upload an R package containing the figure code to rstudio (endpoint /rstudio, login username: ocpu, password: ocpu):
-Create and install a R package - see details in section (2) B (Install a R package in the RStudio server interface) below
-In the UI Bindings: 
-Add figure metadata: 
-Set a title, select the figure type (map or time-series), set the figure endpoint (name of the function of the R package uploaded to rstudio), x-axis-label, y-axis-label, x-axis-parameter (parameter name in script), y-axis-parameter (parameter name in script) (see Figure 1)
-
-
+1. In the `UI Bindings` tab you can add a figure that shall allow interaction
+2. Insert following information:
+    - Figure title
+    - Figure type (map or time series)
+    - Function name for creating figure (name of the function of the R package uploaded to rstudio)
+    - x-axis-label - text that should appear next to the x-axis
+    - y-axis-label - text that should appear next to the y-axis
+    - x-axis-parameter (column name containing x-values)
+    - y-axis-parameter (column name containing y-values) (see Figure 1)  
 Fig. 1: Add figure metadata in UI Bindings
-Add widget (e.g. a slider that allows the user to manipulate the figure) metadata: 
-Default Value (that will be shown when entering the page), Min Value (lowest value allowed), Max Value (highest value allowed), Param Name (parameter name), Widget Type (slider is the only supported type at the moment), Widget Steps Size, Widget description (will be shown to the reader) (see Figure 2)
-You can add more widgets using the “+” button (see Figure 2)
-
+3. For a widget (e.g. a slider that allows the user to manipulate the figure) insert following information: 
+    - Default Value (that will be shown when entering the page)
+    - Min Value (minimum value allowed)
+    - Max Value (maximum value allowed)
+    - Step size (intervals between min and max value)
+    - Param Name (parameter name as defined in function header in R package)
+    - Widget Type (only slider supported so far)
+    - Widget description (description that will be shown to the reader) (see Figure 2)    
 Fig. 2: Add metadata to create a widget that will be used to manipulate the figure
-Click “ADD FIGURE TO BINDINGS” 
-Click “UPDATE” 
-If you want, you can add another figure performing the same steps again
+4. Click `ADD FIGURE TO BINDINGS` 
+5. Click `UPDATE` 
+
+You can add multiple widgets for a single figure.  
+You can add multiple figures for an ERC.
 
 <a name="reader"></a>
 ## Reader Guideline

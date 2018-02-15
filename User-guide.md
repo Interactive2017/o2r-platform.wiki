@@ -26,15 +26,20 @@ Fig. 3B: Naming the R package
 3. Copy the contents of the script over to `hello.R` and make sure following requirements are met:
     - All the code that is required to be used to generate one output **MUST be contained in a single function**. 
     - The function MUST return the object which represents the required output. 
-    - In the R script inside the new package, if there are external dependencies, the `library()` function MUST NOT be used. Instead, use the function `requireNamespace()`. *The prototype for this function is:  requireNamespace("x", quietly = TRUE), where “x” is the name of the external package*.
+    - In the R script inside the new package, if there are external dependencies, the `library()` function MUST NOT be used. Instead, use the function `requireNamespace()`.
+    - If there are extra resources or data files required for the script to function it should be uploaded in a directory named `inst` which is to be placed in the root directory of the package.  
+ *In order to access these files from the R script in the folder `R`, the `system.file()` function may be used in the following manner: `system.file(“data_file_name”, package = “ERC_ID”)`. The argument `package` takes the name of the package as the value which in this case is the same as the ERC ID.*
+    - Use relative paths within the package to reference other files
+    - It is a good practice to fill up the file `DESCRIPTION` with metadata related to the R package such as *package version*, *author*, *description*, *license* etc.
 4. Define the parameter to manipulate in the function header as well as within the script.
 5. Note down the name of the function that is used.
+6. Navigate to the root folder of the package and open the file `NAMESPACE`. 
+    - In this file, use the function `import()` to list external packages used on separate lines. 
+    - The function defined in the R script has to be exported too. For this, use the function `export()`
 
-Navigate to the root folder of the package and open the file “NAMESPACE”. In this file, use the function import() to list external packages used on separate lines. The prototype of this function is import(package_name) where package_name is the name of the external dependency. The function defined in the R script has to be exported too. For this, use the function export() according to the following prototype: export(function_name) where function_name is the name of the defined function.
-If there are some extra resources or data files required for the script to function it should be uploaded in a directory named “inst” which is to be placed in the root directory of the package. To do this, create a ZIP file on the local machine with all the required data files in it and name it “inst.zip”. Once in the root directory of the package upload the zip file and RStudio should extract its contents and put them in a directory named “inst” automatically. In order to access these files from the R script in the folder “R”, the system.file() function may be used in the following manner: system.file(“data_file_name”, package = “ERC_ID”). The argument package takes the name of the package as the value which in this case is the same as the ERC ID.
 Some useful points to keep in mind (see Fig. 4):
 Required resources and data files for generating the output in the directory “inst” are to be referenced using a local path relative to the folder “inst”. Absolute paths to files should not be used. Thus, for example, if there is a need to access a data file “data.csv” in the directory “inst”, its path should be given as “data.csv” only in the R script and not “../inst/data.csv”.
-It is a good practice to fill up the file “DESCRIPTION” with metadata related to the R package such as package version, author, description, license etc.
+
 
 Fig. 4: OpenCPU RStudio environment
 The author has to install the created R package

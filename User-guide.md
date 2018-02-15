@@ -36,14 +36,10 @@ Fig. 3B: Naming the R package
 6. Navigate to the root folder of the package and open the file `NAMESPACE`. 
     - In this file, use the function `import()` to list external packages used on separate lines. 
     - The function defined in the R script has to be exported too. For this, use the function `export()`
+7. Install the R package by clicking on `Install & Reload` (Fig. 4) in the `Build` pane or from the `Build` menu option.
 
-Some useful points to keep in mind (see Fig. 4):
-Required resources and data files for generating the output in the directory “inst” are to be referenced using a local path relative to the folder “inst”. Absolute paths to files should not be used. Thus, for example, if there is a need to access a data file “data.csv” in the directory “inst”, its path should be given as “data.csv” only in the R script and not “../inst/data.csv”.
-
-
-Fig. 4: OpenCPU RStudio environment
-The author has to install the created R package
-In order to install the R package, click on the “Install & Reload” (Fig. 4) button in the “Build” pane or from the “Build” menu option.
+Some useful points to keep in mind (see Fig. 4)  
+Fig. 4: OpenCPU RStudio environment  
 
 #### 3. Edit the UI bindings (connect ERC with R package)
 

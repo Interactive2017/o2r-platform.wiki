@@ -110,7 +110,3 @@ __Example:__
 ```
 
 __Installation:__ `bower install raster-sweep --save`
-
-***
-
-__Next:__ [User Guide]()

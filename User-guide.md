@@ -15,13 +15,14 @@
 3. Add usual metadata (*Required*, *Optional*, *Spacetime* tabs) and click `SAVE`
 
 #### 2. Create an R package in RStudio
+<img src="https://github.com/Interactive2017/o2r-platform/blob/master/Docs/FIG3A.png" width="40%" alt="Fig3A" />
+<img src="https://github.com/Interactive2017/o2r-platform/blob/master/Docs/FIG3B.png" width="40%" alt="Fig3B" />
+
+Figure 1: a) Create a new package in RStudio b) Naming the R package
 
 *Note: The RStudio Server instance is running on `localhost/rstudio`.*
 
-1. In the RStudio Server Interface create a new  blank package with package name **ErcId**  
-Fig. 3A. (Fig. 3B)  
-Fig. 3A: Create a new package in RStudio  
-Fig. 3B: Naming the R package  
+1. In the RStudio Server Interface create a new  blank package with package name **ErcId** (Fig. 1)
 2. Go to the `Files pane` and navigate to the folder named `R` and open the file `hello.R`
 3. Copy the contents of the script over to `hello.R` and make sure following requirements are met:
     - All the code that is required to be used to generate one output **MUST be contained in a single function**. 
@@ -36,13 +37,12 @@ Fig. 3B: Naming the R package
 6. Navigate to the root folder of the package and open the file `NAMESPACE`. 
     - In this file, use the function `import()` to list external packages used on separate lines. 
     - The function defined in the R script has to be exported too. For this, use the function `export()`
-7. Install the R package by clicking on `Install & Reload` (Fig. 4) in the `Build` pane or from the `Build` menu option.
+7. Install the R package by clicking on `Install & Reload` (Fig. 2) in the `Build` pane or from the `Build` menu option.
 
-Some useful points to keep in mind (see Fig. 4)  
-Fig. 4: OpenCPU RStudio environment  
+![RStudioEnvironment](https://github.com/Interactive2017/o2r-platform/blob/master/Docs/RStudioEnvironment2.png)
+Figure 2: OpenCPU RStudio environment 
 
 #### 3. Edit the UI bindings (connect ERC with R package)
-
 
 1. In the `UI Bindings` tab you can add a figure that shall allow interaction
 2. Insert following information:
@@ -52,8 +52,9 @@ Fig. 4: OpenCPU RStudio environment
     - *x-axis-label* (text that should appear next to the x-axis)
     - *y-axis-label* (text that should appear next to the y-axis)
     - *x-axis-parameter* (column name containing x-values)
-    - *y-axis-parameter* (column name containing y-values) (see Figure 1)  
-Fig. 1: Add figure metadata in UI Bindings
+    - *y-axis-parameter* (column name containing y-values) (Fig. 3)  
+![UiBindingFigure](https://github.com/Interactive2017/o2r-platform/blob/master/Docs/UiBindingFigure.png)
+Figure 3: Add figure metadata in UI Bindings
 3. For a widget (e.g. a slider that allows the user to manipulate the figure) insert following information: 
     - *Default Value* (original value used for computation)
     - *Min Value* (minimum value allowed)
@@ -61,8 +62,9 @@ Fig. 1: Add figure metadata in UI Bindings
     - *Step size* (intervals between min and max value)
     - *Param Name* (parameter name as defined in function header in R package)
     - *Widget Type* (only slider supported so far)
-    - *Widget description* (description that will be shown to the reader) (see Figure 2)    
-Fig. 2: Add metadata to create a widget that will be used to manipulate the figure
+    - *Widget description* (description that will be shown to the reader) (Fig. 4)    
+![UiBindingWidget](https://github.com/Interactive2017/o2r-platform/blob/master/Docs/UIBindingWidget.png)
+Figure 4: Add metadata to create a widget that will be used to manipulate the figure
 4. Click `ADD FIGURE TO BINDINGS` 
 5. Click `UPDATE` 
 
@@ -75,7 +77,7 @@ You can add multiple figures for an ERC.
 #### Interact with visualisations:
 
  1. On the o2r platform: Go to the paper page of the paper you would like to examine
- 2. On the right part of the screen select the tab `MANIPULATE` (see Figure 5)
+ 2. On the right part of the screen select the tab `MANIPULATE` (Fig. 5)
  3. Use the slider to set parameter value(s) that shall be used to recompute the visualisation
  4. Press `RUN WITH NEW PARAMETER(S)` to recompute the visualisation and show the result (this might take some time as the visualisation needs to be computed before it can be shown)
  5. Depending on the figure type you can select different visualisation types for comparison using the corresponding circular buttons on the right
@@ -83,7 +85,7 @@ You can add multiple figures for an ERC.
       *Side-By-Side*: The original time series and the changed will be shown in two graphs next to each other  
       *Combined*: The original and changed time series will be shown together in one graph  
  - **Maps**  
-      *Side-By-Side*: The original and changed map will be shown next to each other (see Figure 5)  
+      *Side-By-Side*: The original and changed map will be shown next to each other (Fig. 5)  
       *Overlay*: The original and changed map will be shown on top of each other. You can use a slider to expand or shorten the map shown at the top so that you are able to compare the maps.   
       *Peephole*: The original map is shown completely while the changed map is only partly visible in a rectangular window laid on top of the original map. You move the window over the map using your mouse. The border colour of the map indicates how much difference is between the original and changed map in the movable window. The moving window is resizable  
 
@@ -91,4 +93,5 @@ You can add multiple figures for an ERC.
 You can switch between different figures clicking on the corresponding figure tab (underneath the main tab bar containing the `MANIPULATE` button).  
 If you want to download the manipulated figure click `DOWNLOAD`. A download of the time series or map images and a text file containing info about the parameters used will be provided. 
 
-Fig 5: Manipulate tab providing the comparison user interface
+<img src="https://github.com/Interactive2017/o2r-platform/blob/master/Docs/Figure5.png" alt="Fig5" height="500px"/>    
+Figure 5: Manipulate tab providing the comparison user interface

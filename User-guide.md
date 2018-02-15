@@ -46,22 +46,22 @@ Fig. 4: OpenCPU RStudio environment
 
 1. In the `UI Bindings` tab you can add a figure that shall allow interaction
 2. Insert following information:
-    - Figure title
-    - Figure type (map or time series)
-    - Function name for creating figure (name of the function of the R package uploaded to rstudio)
-    - x-axis-label - text that should appear next to the x-axis
-    - y-axis-label - text that should appear next to the y-axis
-    - x-axis-parameter (column name containing x-values)
-    - y-axis-parameter (column name containing y-values) (see Figure 1)  
+    - *Figure title*
+    - *Figure type* (map or time series)
+    - *Function name for creating figure* (name of the function of the R package uploaded to rstudio)
+    - *x-axis-label* (text that should appear next to the x-axis)
+    - *y-axis-label* (text that should appear next to the y-axis)
+    - *x-axis-parameter* (column name containing x-values)
+    - *y-axis-parameter* (column name containing y-values) (see Figure 1)  
 Fig. 1: Add figure metadata in UI Bindings
 3. For a widget (e.g. a slider that allows the user to manipulate the figure) insert following information: 
-    - Default Value (that will be shown when entering the page)
-    - Min Value (minimum value allowed)
-    - Max Value (maximum value allowed)
-    - Step size (intervals between min and max value)
-    - Param Name (parameter name as defined in function header in R package)
-    - Widget Type (only slider supported so far)
-    - Widget description (description that will be shown to the reader) (see Figure 2)    
+    - *Default Value* (original value used for computation)
+    - *Min Value* (minimum value allowed)
+    - *Max Value* (maximum value allowed)
+    - *Step size* (intervals between min and max value)
+    - *Param Name* (parameter name as defined in function header in R package)
+    - *Widget Type* (only slider supported so far)
+    - *Widget description* (description that will be shown to the reader) (see Figure 2)    
 Fig. 2: Add metadata to create a widget that will be used to manipulate the figure
 4. Click `ADD FIGURE TO BINDINGS` 
 5. Click `UPDATE` 

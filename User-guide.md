@@ -1,5 +1,5 @@
 ## Author Guideline
-
+<a name="author"></a>
 ### Outline of steps:
 
 1. Uploading the Executable Research Compendium (ERC) to the o2r platform, save it and note down the ERC ID that is generated automatically.
@@ -55,7 +55,8 @@ The author has to install the created R package
 In order to install the R package, click on the “Install & Reload” (Fig. 4) button in the “Build” pane or from the “Build” menu option.
 
 
-For readers:
+## Reader Guideline:
+<a href="reader"></a>
 
 Interact with visualisations:
 On the o2r platform: Go to the paper page of the paper you would like to examine

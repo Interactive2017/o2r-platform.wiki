@@ -93,5 +93,6 @@ You can add multiple figures for an ERC.
 You can switch between different figures clicking on the corresponding figure tab (underneath the main tab bar containing the `MANIPULATE` button).  
 If you want to download the manipulated figure click `DOWNLOAD`. A download of the time series or map images and a text file containing info about the parameters used will be provided. 
 
-<img src="https://github.com/Interactive2017/o2r-platform/blob/master/Docs/Figure5.png" alt="Fig5" height="500px"/>    
+<img src="https://github.com/Interactive2017/o2r-platform/blob/master/Docs/Figure5.png" alt="Fig5" height="500px"/>  
+  
 Figure 5: Manipulate tab providing the comparison user interface

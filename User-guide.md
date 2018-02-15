@@ -64,11 +64,11 @@ In order to install the R package, click on the “Install & Reload” (Fig. 4) 
 
 #### Interact with visualisations:
 
- - On the o2r platform: Go to the paper page of the paper you would like to examine
- - On the right part of the screen select the tab `MANIPULATE` (see Figure 5)
- - Use the slider to set parameter value(s) that shall be used to recompute the visualisation
- - Press `RUN WITH NEW PARAMETER(S)` to recompute the visualisation and show the result (this might take some time as the visualisation needs to be computed before it can be shown)
- - Depending on the figure type you can select different visualisation types for comparison using the corresponding circular buttons on the right
+ 1. On the o2r platform: Go to the paper page of the paper you would like to examine
+ 2. On the right part of the screen select the tab `MANIPULATE` (see Figure 5)
+ 3. Use the slider to set parameter value(s) that shall be used to recompute the visualisation
+ 4. Press `RUN WITH NEW PARAMETER(S)` to recompute the visualisation and show the result (this might take some time as the visualisation needs to be computed before it can be shown)
+ 5. Depending on the figure type you can select different visualisation types for comparison using the corresponding circular buttons on the right
  - **Time series**  
       *Side-By-Side*: The original time series and the changed will be shown in two graphs next to each other  
       *Combined*: The original and changed time series will be shown together in one graph  
@@ -78,7 +78,7 @@ In order to install the R package, click on the “Install & Reload” (Fig. 4) 
       *Peephole*: The original map is shown completely while the changed map is only partly visible in a rectangular window laid on top of the original map. You move the window over the map using your mouse. The border colour of the map indicates how much difference is between the original and changed map in the movable window. The moving window is resizable  
 
 
-You can switch between different figures clicking on the corresponding figure tab (underneath the main tab bar containing the “MANIPULATE” button)
-If you want to download the manipulated figure click “DOWNLOAD”. A download of the time-series or map images and a text file containing info about the parameters used will be provided. 
+You can switch between different figures clicking on the corresponding figure tab (underneath the main tab bar containing the `MANIPULATE` button)
+If you want to download the manipulated figure click `DOWNLOAD`. A download of the time series or map images and a text file containing info about the parameters used will be provided. 
 
 Fig 5: Manipulate tab providing the comparison user interface

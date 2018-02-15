@@ -1,5 +1,3 @@
-# Developer Documentation
-
 ## Directives
 
 ### **o2rInteractiveFigure**

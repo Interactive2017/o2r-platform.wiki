@@ -1,19 +1,10 @@
- User guide
-for
-Interactive Visualisations
-Study Project: Interactive Geoscientific Papers
-o2r Opening Reproducible Research
+## Author Guideline
 
+### Outline of steps:
 
-General Description of the project
-The o2R project focuses on providing access to data along with research papers so that the results can be reproduced in the future. The o2R platform provides the necessary infrastructure for doing so. This platform is extended to support comparison between results reproduced using the initial parameters used by the authors and those obtained by altering the values of those parameters using interactive elements such as sliders. Comparisons are currently supported for results in the form of time-series and maps. The compared plots and maps can then be visualized with the help of intuitive and interactive figures.
-
-
-For authors
-Outline of steps:
-Uploading the Executable Research Compendium (ERC) to the o2R platform, save it and note down the ERC ID that is generated automatically.
-Switch over to the RStudio Server interface and create the R package with the name as observed in the previous step (the ERC ID).
-In the o2R platform, edit the UI bindings to reflect the functions in the package
+1. Uploading the Executable Research Compendium (ERC) to the o2r platform, save it and note down the ERC ID that is generated automatically.
+2. Switch over to the RStudio Server interface and create the R package with the name as observed in the previous step (the ERC ID).
+3. In the o2r platform, edit the UI bindings to reflect the functions in the package
 
 A. Upload process:
 Sign in on the platform

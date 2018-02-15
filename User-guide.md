@@ -4,16 +4,46 @@
 ### Outline of steps:
 
 1. Uploading the Executable Research Compendium (ERC)
-2. Create the R package in RStudio
+2. Create an R package in RStudio
 3. Edit the UI bindings (connect ERC with R package)
 
 #### 1. Uploading the Executable Research Compendium (ERC)
 
-Sign in on the platform
-On the main page, upload a new ERC
-To create the ERC for the o2R platform, please follow the instructions on the o2R platform website: http://o2r.info/erc-spec/user-guide/creation/.
-Add usual metadata (“Required”, “Optional”, “Spacetime” tabs) and click “SAVE”
-In the UI Bindings tab you can add a figure that shall allow interaction: 
+1. Sign in on the platform
+2. On the main page, upload a new ERC  
+*Note: To create an ERC, please follow the instructions on the [o2r platform website](http://o2r.info/erc-spec/user-guide/creation/).*
+3. Add usual metadata (*Required*, *Optional*, *Spacetime* tabs) and click `SAVE`
+
+#### 2. Create an R package in RStudio
+
+*Note: The RStudio Server instance is running on `localhost/rstudio`*
+
+1. In the RStudio Server Interface create a new  blank package with package name **ErcId**  
+Fig. 3A. (Fig. 3B)  
+Fig. 3A: Create a new package in RStudio  
+Fig. 3B: Naming the R package  
+2. Go to the `Files pane` and navigate to the folder named `R` and open the file `hello.R`
+3. Copy the contents of the script over to `hello.R` and make sure following requirements are met:
+    - All the code that is required to be used to generate one output **MUST be contained in a single function**. 
+    - The function MUST return the object which represents the required output. 
+    - In the R script inside the new package, if there are external dependencies, the `library()` function MUST NOT be used. Instead, use the function `requireNamespace()`. *The prototype for this function is:  requireNamespace("x", quietly = TRUE), where “x” is the name of the external package*.
+4. Define the parameter to manipulate in the function header as well as within the script.
+5. Note down the name of the function that is used.
+
+Navigate to the root folder of the package and open the file “NAMESPACE”. In this file, use the function import() to list external packages used on separate lines. The prototype of this function is import(package_name) where package_name is the name of the external dependency. The function defined in the R script has to be exported too. For this, use the function export() according to the following prototype: export(function_name) where function_name is the name of the defined function.
+If there are some extra resources or data files required for the script to function it should be uploaded in a directory named “inst” which is to be placed in the root directory of the package. To do this, create a ZIP file on the local machine with all the required data files in it and name it “inst.zip”. Once in the root directory of the package upload the zip file and RStudio should extract its contents and put them in a directory named “inst” automatically. In order to access these files from the R script in the folder “R”, the system.file() function may be used in the following manner: system.file(“data_file_name”, package = “ERC_ID”). The argument package takes the name of the package as the value which in this case is the same as the ERC ID.
+Some useful points to keep in mind (see Fig. 4):
+Required resources and data files for generating the output in the directory “inst” are to be referenced using a local path relative to the folder “inst”. Absolute paths to files should not be used. Thus, for example, if there is a need to access a data file “data.csv” in the directory “inst”, its path should be given as “data.csv” only in the R script and not “../inst/data.csv”.
+It is a good practice to fill up the file “DESCRIPTION” with metadata related to the R package such as package version, author, description, license etc.
+
+Fig. 4: OpenCPU RStudio environment
+The author has to install the created R package
+In order to install the R package, click on the “Install & Reload” (Fig. 4) button in the “Build” pane or from the “Build” menu option.
+
+#### 3. Edit the UI bindings (connect ERC with R package)
+
+
+5. In the *UI Bindings tab* you can add a figure that shall allow interaction: 
 Before you can add the metadata for the figure you need to upload an R package containing the figure code to rstudio (endpoint /rstudio, login username: ocpu, password: ocpu):
 Create and install a R package - see details in section (2) B (Install a R package in the RStudio server interface) below
 In the UI Bindings: 
@@ -30,34 +60,6 @@ Fig. 2: Add metadata to create a widget that will be used to manipulate the figu
 Click “ADD FIGURE TO BINDINGS” 
 Click “UPDATE” 
 If you want, you can add another figure performing the same steps again
-
-#### 2. Create the R package in RStudio
-
-In this user guide, it is assumed that the author already has a running R script giving the required output for the ERC.
-The author has to create a new package (name has to be the ERC Id):
-In the RStudio Server interface create a new blank R package (File > New Project > New Directory > R Package) as shown in Fig. 3A.
-While creating the package, put the name of the package to be the ERC ID that was noted in the UI Bindings tab on the o2R platform (Fig. 3B)
-
-
-Fig. 3A: Create a new package in RStudio
-
-Fig. 3B: Naming the R package
-
-Once the blank R package is created, go to the “Files” pane and navigate to the folder named “R” and open the file “hello.R”, if not open already
-Copy the contents of the script over to “hello.R” and make suitable changes as required (some of them mentioned below). For more information on creating R packages and usual conventions please go through the tutorial by Hadley Wickham: http://r-pkgs.had.co.nz/ which is endorsed by RStudio. The official RStudio package development cheatsheet can be found here: https://github.com/rstudio/cheatsheets/raw/master/package-development.pdf
-All the code that is required to be used to generate one output must be contained in a single function. This function should take as an argument the parameter that the user would change to obtain different outputs. The function should return the object which represents the required output. Note down the name of the function that is used.
-In the R script inside the new package, if there are external dependencies, the library() function should not be used. Instead, use the function requireNamespace(). The prototype for this function is:  requireNamespace("x", quietly = TRUE), where “x” is the name of the external package.
-Navigate to the root folder of the package and open the file “NAMESPACE”. In this file, use the function import() to list external packages used on separate lines. The prototype of this function is import(package_name) where package_name is the name of the external dependency. The function defined in the R script has to be exported too. For this, use the function export() according to the following prototype: export(function_name) where function_name is the name of the defined function.
-If there are some extra resources or data files required for the script to function it should be uploaded in a directory named “inst” which is to be placed in the root directory of the package. To do this, create a ZIP file on the local machine with all the required data files in it and name it “inst.zip”. Once in the root directory of the package upload the zip file and RStudio should extract its contents and put them in a directory named “inst” automatically. In order to access these files from the R script in the folder “R”, the system.file() function may be used in the following manner: system.file(“data_file_name”, package = “ERC_ID”). The argument package takes the name of the package as the value which in this case is the same as the ERC ID.
-Some useful points to keep in mind (see Fig. 4):
-Required resources and data files for generating the output in the directory “inst” are to be referenced using a local path relative to the folder “inst”. Absolute paths to files should not be used. Thus, for example, if there is a need to access a data file “data.csv” in the directory “inst”, its path should be given as “data.csv” only in the R script and not “../inst/data.csv”.
-It is a good practice to fill up the file “DESCRIPTION” with metadata related to the R package such as package version, author, description, license etc.
-
-Fig. 4: OpenCPU RStudio environment
-The author has to install the created R package
-In order to install the R package, click on the “Install & Reload” (Fig. 4) button in the “Build” pane or from the “Build” menu option.
-
-#### 3. Edit the UI bindings (connect ERC with R package)
 
 <a name="reader"></a>
 ## Reader Guideline

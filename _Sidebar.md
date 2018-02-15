@@ -1,3 +1,5 @@
 1. [Home](https://github.com/Interactive2017/o2r-platform/wiki/Home)
 2. [Developer Documentation](https://github.com/Interactive2017/o2r-platform/wiki/Developer-Documentation)
 3. [User Guide](https://github.com/Interactive2017/o2r-platform/wiki/User-guide)
+    1. [Author Guide](https://github.com/Interactive2017/o2r-platform/wiki/User-guide#author)
+    2. [Reader Guide](https://github.com/Interactive2017/o2r-platform/wiki/User-guide#reader)

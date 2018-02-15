@@ -6,4 +6,4 @@ The o2r project focuses on providing access to data along with research papers s
 For more information see:
 
 - [Developer Documentation](https://github.com/Interactive2017/o2r-platform/wiki/Developer-Documentation)
-- [User Guide]()
+- [User Guide](https://github.com/Interactive2017/o2r-platform/wiki/User-guide)

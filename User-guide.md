@@ -87,7 +87,7 @@ You can add multiple figures for an ERC.
  - **Maps**  
       *Side-By-Side*: The original and changed map will be shown next to each other (Fig. 5)  
       *Overlay*: The original and changed map will be shown on top of each other. You can use a slider to expand or shorten the map shown at the top so that you are able to compare the maps.   
-      *Peephole*: The original map is shown completely while the changed map is only partly visible in a rectangular window laid on top of the original map. You move the window over the map using your mouse. The border colour of the map indicates how much difference is between the original and changed map in the movable window. The moving window is resizable  
+      *Peephole*: The original map is shown completely while the changed map is only partly visible in a rectangular window laid on top of the original map. You move the window over the map using your mouse. The border colour of the map indicates how much difference is between the original and changed map in the movable window. The moving window is resizable.  
 
 
 You can switch between different figures clicking on the corresponding figure tab (underneath the main tab bar containing the `MANIPULATE` button).  
